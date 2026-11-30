@@ -1,0 +1,15 @@
+SCSP Stage Converter V2.0-dev / Milestone B
+
+Static PMX writer tests:
+- test_basic_static_stage_round_trip: PASS
+- test_large_vertex_index_width: PASS
+- test_material_index_count_must_match_faces: PASS
+- texture-path PMX readback smoke test: PASS
+
+Python syntax compilation:
+- All *.py files in the package: PASS
+
+Important:
+- These tests exercise the standalone PMX binary writer only.
+- Blender bpy scene extraction/export was NOT executed in this container.
+- Final acceptance must be performed with Blender 4.4.3 and MMD/PMX Editor using the 182_superd stage.

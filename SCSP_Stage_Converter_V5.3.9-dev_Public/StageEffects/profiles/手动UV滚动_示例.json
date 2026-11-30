@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "notes": "仅作示例。请根据 inspect 输出把材料索引 0 改成实际灯带材质，确认其贴图支持重复后才能使用。",
+  "effects": [
+    {
+      "name": "灯带UV测试",
+      "type": "uv_offset",
+      "material_indices": [0],
+      "uv_channel": 0,
+      "offset": [1.0, 0.0],
+      "provenance": "manual-demo",
+      "keys": [[0, 0], [30, 0.25], [60, 0.5], [90, 0.75], [120, 1.0]]
+    }
+  ]
+}

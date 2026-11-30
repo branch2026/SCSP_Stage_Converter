@@ -1,0 +1,29 @@
+ITTW46 supplied-stage VMD strict validation (read-only)
+
+Source: user-provided (404)Blender.7z and (682) All I Can See is You.7z.
+Validation: SCSP StageEffects/vmd_codec.py strict VMD 0002 parser; PMX names checked against VMD tracks.
+
+(404) Blender
+- PMX internal model name: PS - Blender Stage
+- VMD model field: PS - Blender Stage
+- PMX bones / morphs: 56 / 21
+- VMD bone keys / unique bone tracks: 62 / 35
+- VMD morph keys / unique morph tracks: 232 / 21
+- PMX morph names matched by VMD morph tracks: 21/21
+- VMD bone track names not exact PMX bone names: 8 unique names; these are associated with the fixed 15-byte VMD bone-name field and long source names.
+- Strict VMD parser: PASS; no trailing bytes.
+
+(682) All I Can See is You
+- PMX internal model name: PS - All I Can See is You
+- VMD model field: PS - All I Can See i (fixed 20-byte VMD field truncation)
+- PMX bones / morphs: 171 / 98
+- VMD bone keys / unique bone tracks: 29,833 / 140
+- VMD morph keys / unique morph tracks: 1,352 / 98
+- PMX morph names matched by VMD morph tracks: 98/98
+- VMD bone track names not exact PMX bone names: 11 unique names; associated with the fixed 15-byte VMD bone-name field and long source names.
+- Strict VMD parser: PASS; no trailing bytes.
+
+Interpretation:
+- The morph tracks are an exact name match for both supplied reference stages.
+- VMD model and bone name fields have byte limits; simple Unicode character slicing is unsafe.
+- This report verifies file structure and track-name relationships, not MMD rendering by itself. The user independently observed the 404 stage responding to StageMotion.vmd in MMD.

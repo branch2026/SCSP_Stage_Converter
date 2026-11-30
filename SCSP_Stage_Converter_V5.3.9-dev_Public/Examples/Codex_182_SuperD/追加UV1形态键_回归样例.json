@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "model_name": "182_SuperD",
+  "notes": "V3.1 实验样本：证明现有 3 个形态键可追加 UV1 控制; 不是 Unity 动作",
+  "effects": [
+    {
+      "name": "UV移動検証",
+      "type": "uv_offset",
+      "materials": [
+        "Speaker_green"
+      ],
+      "uv_channel": 1,
+      "offset": [
+        0.5,
+        0
+      ],
+      "provenance": "manual-demo",
+      "keys": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          60,
+          0
+        ]
+      ]
+    }
+  ]
+}

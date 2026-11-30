@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "model_name": "REPLACE_WITH_EXACT_PMX_MODEL_NAME",
+  "notes": "manual-demo template inspired by the multi-material Phase design in the supplied ITTW46 404 reference; not original game animation",
+  "vmd": {
+    "neutral_anchor_bone": "REPLACE_WITH_A_REAL_CP932_BONE_NAME"
+  },
+  "effects": [
+    {
+      "name": "Phase1",
+      "english": "Phase 1 material state",
+      "type": "material_state",
+      "provenance": "manual-demo",
+      "material_offsets": [
+        {
+          "material": "REPLACE_WITH_EXACT_MATERIAL_NAME_A",
+          "operation": "multiply",
+          "diffuse": [0.75, 0.75, 0.75, 1.0],
+          "ambient": [0.75, 0.75, 0.75]
+        },
+        {
+          "material": "REPLACE_WITH_EXACT_MATERIAL_NAME_B",
+          "operation": "add",
+          "diffuse": [0.0, 0.0, 0.0, -0.5],
+          "ambient": [0.05, 0.05, 0.05]
+        }
+      ],
+      "keys": [
+        [0, 0.0],
+        [899, 0.0],
+        [970, 1.0],
+        [1200, 1.0],
+        [1230, 0.0]
+      ]
+    }
+  ]
+}

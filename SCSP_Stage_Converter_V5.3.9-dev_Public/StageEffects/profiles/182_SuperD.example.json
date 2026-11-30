@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "model_name": "182_SuperD",
+  "notes": "手动验证用控制示例；不是 Unity 游戏原版灯效/时序",
+  "vmd": {
+    "neutral_anchor_bone": "全ての親"
+  },
+  "effects": [
+    {
+      "name": "灯面消去",
+      "english": "Spotlight plane fade",
+      "type": "material_alpha",
+      "materials": ["M_comon_spotlights_light_multi"],
+      "target_alpha": 0,
+      "provenance": "manual-demo",
+      "keys": [[0, 0], [30, 0], [60, 0.5], [90, 1], [120, 1], [150, 0.5], [180, 0]]
+    }
+  ]
+}

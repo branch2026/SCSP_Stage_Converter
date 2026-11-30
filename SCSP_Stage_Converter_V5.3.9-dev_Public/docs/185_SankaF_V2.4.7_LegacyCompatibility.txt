@@ -1,0 +1,674 @@
+﻿SCSP Stage Converter V2.4.7-dev — inactive GameObject 双模式转换对比 / Excluded Mesh 完整追踪
+==============================================================================
+舞台：185_SankaF  /  Assets/185_sankaf.unity
+对比结论：PASS（自检 13/14 通过，需复查 0 项）
+说明：只读比较已有质量报告，既不重新转换也不修改 PMX。
+
+输入报告
+------------------------------------------------------------------------------
+include: /mnt/data/scsp_v247_inputs/185_SankaF_quality_report(9).json
+exclude: /mnt/data/scsp_v247_inputs/185_SankaF_quality_report(20261120-085523).json
+
+数量对比（removed = include - exclude）
+------------------------------------------------------------------------------
+指标                          include     exclude     removed
+GameObject                     1820        1509         311
+MeshFilter                      921         788         133
+unique Mesh                     918         785         133
+Blender mesh objects            921         788         133
+Blender triangles             58851       54202        4649
+PMX vertices                  94654       88659        5995
+PMX faces                     58851       54202        4649
+PMX materials                    56          52           4
+PMX textures                     46          43           3
+missing normals                 217         210           7
+missing UV0                     118         118           0
+
+检查结果
+------------------------------------------------------------------------------
+[PASS] 全量对象守恒：include 应纳入整个所选根子树，exclude 纳入数与排除数应等于源对象数。
+[PASS] inactive 对象清单完整：不勾选报告的 inactive 对象清单应与重建跳过记录一致。
+[PASS] include/exclude 对象逐项配对：exclude 中的对象应能在 include 中找到，且记录自身或祖先 inactive 排除原因。
+[PASS] MeshFilter 组件守恒：参与与排除的 MeshFilter 应合计等于源数量；跳过清单也应一致。
+[PASS] 唯一 Mesh 资源守恒：Shared 属于 Included 子集；只有 Excluded-only 应计入真正被移除的唯一 Mesh。
+[PASS] 源范围与诊断统计一致：两组的 Source 统计及各自 Scope Accounting 应一致且通过。
+[PASS] 缺失法线 / UV 范围守恒：缺失通道统计应满足 include = exclude-Included + exclude-Excluded-only。
+[PASS] Blender Mesh 对象数量对应 MeshFilter：两种模式的 Blender Mesh 对象数应与各自参与转换的 MeshFilter 数一致。
+[PASS] PMX 面数对应 Blender 三角面：检查两组 PMX 面数与 Blender 三角面数，以及两组差值。
+[PASS] PMX / 贴图报告完成：两组 PMX 与贴图报告均应成功，且无未解决或歧义引用。
+[PASS] PMX 贴图表引用计数：贴图引用清单与 PMX parser 应一致。
+[PASS] exclude 没有意外新增贴图：exclude 贴图应是 include 贴图的子集；新增贴图属于需要核查的差异。
+[PASS] PMX 主要数量变化方向：正常排除 inactive 后，主要数量通常不会增加；增加需要人工核实。
+[INFO] Mesh 完整资源身份清单：输入为旧版 v4/v5 报告，未提供完整 meshInventory；不会推测缺失 GUID。请用 V2.4.7-dev 重新生成至少一份质量报告。
+
+仅被排除对象引用的 Mesh 统计
+------------------------------------------------------------------------------
+Excluded-only 唯一 Mesh：133
+被排除 GameObject：311
+其中带 MeshFilter 的 GameObject：133
+被排除 MeshFilter 组件：133
+具备 GUID/fileID 明细的被排除唯一 Mesh：7
+因源报告没有完整 Mesh 资源清单而无法标识的唯一 Mesh：126
+
+Mesh 完整资源清单状态
+------------------------------------------------------------------------------
+资源清单可用：False；来源：None；完整：False；GUID/fileID 完整：False
+Excluded-only Mesh：7/133；未识别：126；材质身份：0 个
+
+全部被排除的带 MeshFilter 对象（保留 Hierarchy / fileID / 原因）
+------------------------------------------------------------------------------
+- bonfire_shadow02 [GameObject fileID=1509; MeshFilter x1] | excluded_self_inactive
+  路径：185_SankaF/Stage_001950/Stage_001950/bonfire/bonfire_set02/bonfire_shadow02
+  关闭来源：bonfire_shadow02 [fileID=1509] | 185_SankaF/Stage_001950/Stage_001950/bonfire/bonfire_set02/bonfire_shadow02
+  Mesh：bonfire_shadow02 [GUID=5dd6f0e3f114d3a4590c5655b4cb19fb, fileID=4300000, MeshFilter component fileIDs=[7425]]
+    资源：Assets\rlmxl5y\bonfire_shadow02_0.asset | normals=False | UV0=True | decode=None | scope=None
+- bonfire_shadow02 [GameObject fileID=2567; MeshFilter x1] | excluded_self_inactive
+  路径：185_SankaF/Stage_001950/Stage_001950/bonfire/bonfire_set03/bonfire_shadow02
+  关闭来源：bonfire_shadow02 [fileID=2567] | 185_SankaF/Stage_001950/Stage_001950/bonfire/bonfire_set03/bonfire_shadow02
+- door_01_fusuma [GameObject fileID=2950; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_01/door_01_fusuma
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_01_fusuma_unmo [GameObject fileID=1947; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_01/door_01_fusuma_unmo
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_01_fusuma_unmo [GUID=0a17007df89c44d4fb57fc79be1a4c4b, fileID=4300000, MeshFilter component fileIDs=[8013]]
+    资源：Assets\rlmxl5y\door_01_fusuma_unmo.asset | normals=False | UV0=True | decode=None | scope=None
+- door_01_op [GameObject fileID=1212; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_01/door_01_op
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_01_redspiderlily [GameObject fileID=1023; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_01/door_01_redspiderlily
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_02_fusuma [GameObject fileID=2015; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_02/door_02_fusuma
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_02_fusuma_unmo [GameObject fileID=120; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_02/door_02_fusuma_unmo
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_02_fusuma_unmo [GUID=1d9d733235786554ea9e3dae81a556b3, fileID=4300000, MeshFilter component fileIDs=[8113]]
+    资源：Assets\rlmxl5y\door_02_fusuma_unmo.asset | normals=False | UV0=True | decode=None | scope=None
+- door_02_op [GameObject fileID=1712; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_02/door_02_op
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_02_redspiderlily [GameObject fileID=919; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_02/door_02_redspiderlily
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_03_fusuma [GameObject fileID=1316; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_03/door_03_fusuma
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_03_fusuma_unmo [GameObject fileID=870; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_03/door_03_fusuma_unmo
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_03_fusuma_unmo [GUID=bee58a52bcea08149bfdc1e22ee4c413, fileID=4300000, MeshFilter component fileIDs=[8183]]
+    资源：Assets\rlmxl5y\door_03_fusuma_unmo.asset | normals=False | UV0=True | decode=None | scope=None
+- door_03_line [GameObject fileID=2049; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_03/door_03_line
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_03_line [GUID=a3a8b129d380df24cbd842980e366cf8, fileID=4300000, MeshFilter component fileIDs=[8276]]
+    资源：Assets\rlmxl5y\door_03_line.asset | normals=False | UV0=True | decode=None | scope=None
+- door_03_op [GameObject fileID=1430; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_03/door_03_op
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_03_redspiderlily [GameObject fileID=1329; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_03/door_03_redspiderlily
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_03_fusuma_unmo [GameObject fileID=1200; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_04/door_03_fusuma_unmo
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_03_fusuma_unmo [GUID=d941a0718ca70b9429e4b8c4752fc637, fileID=4300000, MeshFilter component fileIDs=[8580]]
+    资源：Assets\rlmxl5y\door_03_fusuma_unmo_0.asset | normals=False | UV0=True | decode=None | scope=None
+- door_04_fusuma [GameObject fileID=2317; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_04/door_04_fusuma
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_04_line [GameObject fileID=2549; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_04/door_04_line
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+  Mesh：door_04_line [GUID=52687fdb5c9a03a44980b139807f359a, fileID=4300000, MeshFilter component fileIDs=[8081]]
+    资源：Assets\rlmxl5y\door_04_line.asset | normals=False | UV0=True | decode=None | scope=None
+- door_04_op [GameObject fileID=2787; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_04/door_04_op
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- door_04_redspiderlily [GameObject fileID=795; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_001950/door/door_04/door_04_redspiderlily
+  关闭来源：door [fileID=2148] | 185_SankaF/Stage_001950/Stage_001950/door
+- moon [GameObject fileID=1881; MeshFilter x1] | excluded_self_inactive
+  路径：185_SankaF/Stage_001950/Stage_001950/moon
+  关闭来源：moon [fileID=1881] | 185_SankaF/Stage_001950/Stage_001950/moon
+- common_light_body_low [GameObject fileID=728; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=51; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2525; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2767; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1228; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1308; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=89; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2475; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1042; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=862; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=1411; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2911; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1899; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=475; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=262; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=368; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2318; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2971; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=723; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=141; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1021; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=589; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=553; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1748; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2122; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1096; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2895; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1016; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1922; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1105; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=1110; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2039; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=707; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=873; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2171; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2949; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1833; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2412; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=1553; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2526; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2674; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=545; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2962; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1987; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2005; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2096; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=123; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1630; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1704; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=272; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2480; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1796; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2077; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1844; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2268; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1948; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2885; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=642; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=732; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1778; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1644; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=994; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2758; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2106; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=2659; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2796; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=315; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1221; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=835; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1205; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=650; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2519; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1963; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1197; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=1962; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=79; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=930; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2756; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2386; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=697; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=473; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2959; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2902; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=2852; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1977; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=2788; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=2717; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1780; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1120; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=478; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=904; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1452; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1721; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_neck_low [GameObject fileID=1972; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_head_low [GameObject fileID=1264; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_plane_low [GameObject fileID=1026; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：Stage_005Prop_floor_light_mainstage [fileID=268] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage
+- common_light_body_low [GameObject fileID=1789; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low
+  关闭来源：common_lightsA_low40 [fileID=2565] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40
+- common_light_neck_low [GameObject fileID=891; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low
+  关闭来源：common_lightsA_low40 [fileID=2565] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40
+- common_light_head_low [GameObject fileID=1161; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：common_lightsA_low40 [fileID=2565] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40
+- common_light_plane_low [GameObject fileID=1739; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：common_lightsA_low40 [fileID=2565] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40
+- common_light_body_low [GameObject fileID=195; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low
+  关闭来源：common_lightsA_low41 [fileID=2616] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41
+- common_light_neck_low [GameObject fileID=954; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low
+  关闭来源：common_lightsA_low41 [fileID=2616] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41
+- common_light_head_low [GameObject fileID=2471; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：common_lightsA_low41 [fileID=2616] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41
+- common_light_plane_low [GameObject fileID=1282; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：common_lightsA_low41 [fileID=2616] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41
+- common_light_body_low [GameObject fileID=772; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low
+  关闭来源：common_lightsA_low54 [fileID=1818] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54
+- common_light_neck_low [GameObject fileID=503; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low
+  关闭来源：common_lightsA_low54 [fileID=1818] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54
+- common_light_head_low [GameObject fileID=486; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：common_lightsA_low54 [fileID=1818] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54
+- common_light_plane_low [GameObject fileID=1047; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：common_lightsA_low54 [fileID=1818] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54
+- common_light_body_low [GameObject fileID=1598; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low
+  关闭来源：common_lightsA_low55 [fileID=791] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55
+- common_light_neck_low [GameObject fileID=651; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low
+  关闭来源：common_lightsA_low55 [fileID=791] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55
+- common_light_head_low [GameObject fileID=1482; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low
+  关闭来源：common_lightsA_low55 [fileID=791] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55
+- common_light_plane_low [GameObject fileID=1181; MeshFilter x1] | excluded_by_inactive_ancestor
+  路径：185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low
+  关闭来源：common_lightsA_low55 [fileID=791] | 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55
+
+其他被排除 GameObject（无 MeshFilter）
+------------------------------------------------------------------------------
+- DropShadowLight [fileID=16] 185_SankaF/DropShadowLight | excluded_self_inactive
+- DummyForRendering [fileID=1246] 185_SankaF/LiveCamera/TurnBase/DummyForRendering | excluded_self_inactive
+- Ob_32031_Sensu01 [fileID=2626] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01 | excluded_self_inactive
+- fan [fileID=1424] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/fan | excluded_by_inactive_ancestor
+- paper [fileID=1580] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper | excluded_by_inactive_ancestor
+- bone [fileID=1837] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/bone | excluded_by_inactive_ancestor
+- paper [fileID=2868] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper | excluded_by_inactive_ancestor
+- paper001 [fileID=2537] 185_SankaF/Prop/Sensu_00/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper001 | excluded_by_inactive_ancestor
+- Ob_32031_Sensu01 [fileID=2625] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01 | excluded_self_inactive
+- fan [fileID=1425] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/fan | excluded_by_inactive_ancestor
+- paper [fileID=1581] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper | excluded_by_inactive_ancestor
+- bone [fileID=1838] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/bone | excluded_by_inactive_ancestor
+- paper [fileID=2867] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper | excluded_by_inactive_ancestor
+- paper001 [fileID=2536] 185_SankaF/Prop/Sensu_01/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper001 | excluded_by_inactive_ancestor
+- Ob_32031_Sensu01 [fileID=2622] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01 | excluded_self_inactive
+- fan [fileID=1427] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/fan | excluded_by_inactive_ancestor
+- paper [fileID=1579] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper | excluded_by_inactive_ancestor
+- bone [fileID=1840] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/bone | excluded_by_inactive_ancestor
+- paper [fileID=2870] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper | excluded_by_inactive_ancestor
+- paper001 [fileID=2533] 185_SankaF/Prop/Sensu_02/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper001 | excluded_by_inactive_ancestor
+- Ob_32031_Sensu01 [fileID=2624] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01 | excluded_self_inactive
+- fan [fileID=1428] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/fan | excluded_by_inactive_ancestor
+- paper [fileID=1577] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper | excluded_by_inactive_ancestor
+- bone [fileID=1839] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/bone | excluded_by_inactive_ancestor
+- paper [fileID=2871] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper | excluded_by_inactive_ancestor
+- paper001 [fileID=2535] 185_SankaF/Prop/Sensu_03/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper001 | excluded_by_inactive_ancestor
+- Ob_32031_Sensu01 [fileID=2623] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01 | excluded_self_inactive
+- fan [fileID=1426] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/fan | excluded_by_inactive_ancestor
+- paper [fileID=1578] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper | excluded_by_inactive_ancestor
+- bone [fileID=1841] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/bone | excluded_by_inactive_ancestor
+- paper [fileID=2869] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper | excluded_by_inactive_ancestor
+- paper001 [fileID=2534] 185_SankaF/Prop/Sensu_04/Sensu_Gp/Sensu_scl/Ob_32031_Sensu01/Ob_32031_Sensu01/sensu/Ob_32031_Sensu01/paper/paper001 | excluded_by_inactive_ancestor
+- door [fileID=2148] 185_SankaF/Stage_001950/Stage_001950/door | excluded_self_inactive
+- door_01 [fileID=63] 185_SankaF/Stage_001950/Stage_001950/door/door_01 | excluded_by_inactive_ancestor
+- door_02 [fileID=1875] 185_SankaF/Stage_001950/Stage_001950/door/door_02 | excluded_by_inactive_ancestor
+- door_03 [fileID=746] 185_SankaF/Stage_001950/Stage_001950/door/door_03 | excluded_by_inactive_ancestor
+- door_04 [fileID=2398] 185_SankaF/Stage_001950/Stage_001950/door/door_04 | excluded_by_inactive_ancestor
+- Stage_005Prop_floor_light_mainstage [fileID=268] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage | excluded_self_inactive
+- common_lightsA_low1 [fileID=1755] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1 | excluded_by_inactive_ancestor
+- light01 [fileID=163] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=220] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=847] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2752] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low1/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low12 [fileID=1743] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12 | excluded_by_inactive_ancestor
+- light01 [fileID=2667] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1203] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1408] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2127] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low12/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low13 [fileID=1687] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13 | excluded_by_inactive_ancestor
+- light01 [fileID=1128] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1136] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2941] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1378] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low13/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low14 [fileID=1239] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14 | excluded_by_inactive_ancestor
+- light01 [fileID=2142] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2931] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=710] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=156] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low14/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low15 [fileID=1248] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15 | excluded_by_inactive_ancestor
+- light01 [fileID=2680] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=381] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=845] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1195] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low15/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low16 [fileID=995] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16 | excluded_by_inactive_ancestor
+- light01 [fileID=113] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2465] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1681] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=991] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low16/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low17 [fileID=1477] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17 | excluded_by_inactive_ancestor
+- light01 [fileID=2631] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=727] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1327] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1330] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low17/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low18 [fileID=2735] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18 | excluded_by_inactive_ancestor
+- light01 [fileID=2332] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2045] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2223] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1251] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low18/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low19 [fileID=1015] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19 | excluded_by_inactive_ancestor
+- light01 [fileID=431] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=892] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1337] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=678] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low19/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low2 [fileID=996] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2 | excluded_by_inactive_ancestor
+- light01 [fileID=1409] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=910] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1999] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=187] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low2/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low20 [fileID=420] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20 | excluded_by_inactive_ancestor
+- light01 [fileID=1107] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1857] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2681] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=635] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low20/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low21 [fileID=168] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21 | excluded_by_inactive_ancestor
+- light01 [fileID=2342] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1965] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2881] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1027] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low21/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low22 [fileID=2834] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22 | excluded_by_inactive_ancestor
+- light01 [fileID=1525] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1616] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2963] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1871] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low22/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low23 [fileID=1983] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23 | excluded_by_inactive_ancestor
+- light01 [fileID=735] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2050] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=973] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=178] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low23/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low24 [fileID=213] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24 | excluded_by_inactive_ancestor
+- light01 [fileID=1402] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2505] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=357] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2033] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low24/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low25 [fileID=875] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25 | excluded_by_inactive_ancestor
+- light01 [fileID=2419] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2598] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1311] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1417] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low25/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low26 [fileID=333] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26 | excluded_by_inactive_ancestor
+- light01 [fileID=2650] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=386] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1113] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2297] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low26/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low3 [fileID=489] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3 | excluded_by_inactive_ancestor
+- light01 [fileID=1160] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1530] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1463] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1728] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low3/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low31 [fileID=488] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31 | excluded_by_inactive_ancestor
+- light01 [fileID=2491] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=734] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2440] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2804] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low31/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low32 [fileID=454] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32 | excluded_by_inactive_ancestor
+- light01 [fileID=510] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=496] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=317] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=864] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low32/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low4 [fileID=574] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4 | excluded_by_inactive_ancestor
+- light01 [fileID=1671] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2547] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=158] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1832] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low4/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low5 [fileID=833] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5 | excluded_by_inactive_ancestor
+- light01 [fileID=2101] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=979] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2441] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=356] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low5/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low6 [fileID=711] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6 | excluded_by_inactive_ancestor
+- light01 [fileID=2283] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2330] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=369] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=2569] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low6/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low7 [fileID=617] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7 | excluded_by_inactive_ancestor
+- light01 [fileID=923] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2636] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=700] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1919] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_mainstage/common_lightsA_low7/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low40 [fileID=2565] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40 | excluded_self_inactive
+- light01 [fileID=1222] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=1609] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=1660] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=302] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low40/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low41 [fileID=2616] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41 | excluded_self_inactive
+- light01 [fileID=1928] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2322] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2156] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1057] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low41/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low54 [fileID=1818] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54 | excluded_self_inactive
+- light01 [fileID=2666] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=596] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=2177] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=1858] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low54/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+- common_lightsA_low55 [fileID=791] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55 | excluded_self_inactive
+- light01 [fileID=966] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01 | excluded_by_inactive_ancestor
+- light01_cone01 [fileID=2364] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01 | excluded_by_inactive_ancestor
+- light01_flare01 [fileID=65] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_flare01 | excluded_by_inactive_ancestor
+- light01_glow02 [fileID=536] 185_SankaF/Stage_001950/Stage_005Prop_floor_light_runway/common_lightsA_low55/common_light_body_low/common_light_neck_low/common_light_head_low/common_light_plane_low/light01_cone01/light01_glow02 | excluded_by_inactive_ancestor
+
+仅被排除 Mesh 使用的 Unity Renderer 材质身份
+------------------------------------------------------------------------------
+（无可用的 Unity Renderer 材质身份明细；旧版报告可能未保存。）
+
+PMX 贴图差异（来自 PMX 导出报告的引用清单）
+------------------------------------------------------------------------------
+include 有、exclude 没有的贴图：
+  - textures/Stage_001950_lightobj_moon_03e16722.png
+  - textures/Stage_001950_transparent_door_a71affe9.png
+  - textures/Stage_001950_transparent_door_unmo_c65fa08f.png
+exclude 意外新增的贴图：
+  （无）
+
+证据边界和后续验收说明
+------------------------------------------------------------------------------
+1. 旧版 v4/v5 质量报告不包含完整 Mesh GUID/fileID 资源清单；只能识别缺失法线或 UV0 明细中已经记录的 Mesh。
+2. 本次可以列出 311 个排除 GameObject、133 个带 MeshFilter 的对象、7 个已知 GUID 的 Excluded-only Mesh；其余 126 个唯一 Mesh 的 GUID 未包含于源报告。
+3. 本报告列出的材质身份是 Unity 源 Renderer 材质引用；PMX 导出报告仍只提供材质数量，未提供完整 PMX 材质槽身份清单。
+4. 本工具不读取真实 PMX 的材质渲染结果或 MMD 实时画面；数量和资源引用一致不等于材质、阴影或动态演出已经视觉验收。
+5. 旧版 V2.4.5 实机 JSON 的顶层 version 仍写为 2.4.4-dev（历史检查器元数据）；本次以 meshDiagnostics.schema 与 inactivePolicy 为准。
